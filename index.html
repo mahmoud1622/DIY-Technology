@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>DIY Technology | IT Solutions & Network Experts</title>
+  <!-- Bootstrap 5 + Icons + FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e2a3e;
+      scroll-behavior: smooth;
+      background-color: #ffffff;
+    }
+    /* Custom color scheme */
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --dark-bg: #0b2b3b;
+      --gray-bg: #f8fafc;
+    }
+    h1, h2, h3, h4, h5, .section-title {
+      font-weight: 700;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      position: relative;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .section-title:after {
+      content: '';
+      width: 70px;
+      height: 3px;
+      background: var(--primary);
+      display: block;
+      margin: 0.8rem auto 0;
+      border-radius: 2px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #5e6f8d;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+    .navbar {
+      background-color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      padding: 0.8rem 0;
+      transition: 0.3s;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #1f2a44 !important;
+      margin: 0 0.2rem;
+    }
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+    .btn-primary-custom {
+      background-color: var(--primary);
+      border: none;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+    .btn-primary-custom:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e6f0fa 100%);
+      padding: 100px 0 80px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0a2540;
+    }
+    .hero .highlight {
+      color: var(--primary);
+    }
+    .service-card, .process-card, .team-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      transition: all 0.25s ease;
+      height: 100%;
+      border: 1px solid #eef2f6;
+    }
+    .service-card:hover, .process-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+    .process-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(13,110,253,0.2);
+      line-height: 1;
+    }
+    .cta-section {
+      background: linear-gradient(95deg, #0b2b3b 0%, #144d5c 100%);
+      color: white;
+      padding: 65px 0;
+      border-radius: 0;
+    }
+    .whatsapp-btn {
+      background-color: #25D366;
+      color: white;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: none;
+    }
+    .whatsapp-btn:hover {
+      background-color: #1da851;
+      color: white;
+      transform: scale(1.02);
+    }
+    .team-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 3px solid var(--primary);
+    }
+    .contact-info i {
+      font-size: 1.3rem;
+      width: 40px;
+      color: var(--primary);
+    }
+    footer {
+      background-color: #0a1927;
+      color: #adb7c2;
+      padding: 50px 0 20px;
+    }
+    footer h5 {
+      color: white;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    footer a {
+      color: #adb7c2;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    .social-icons a {
+      background: #1e2f3a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 8px;
+      color: white;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    .form-control, .form-select {
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1px solid #dee2e6;
+    }
+    .btn-submit {
+      background: var(--primary);
+      border-radius: 40px;
+      padding: 12px 28px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .alert-message {
+      margin-top: 1rem;
+    }
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======= NAVIGATION BAR ======= -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">DIY Technology</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#workprocess">Work Process</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ======= HERO SECTION ======= -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 mb-4 mb-lg-0">
+        <h1>Better IT Solutions <br> For <span class="highlight">Your Business</span></h1>
+        <p class="lead mt-3 text-secondary">We are a team of certified engineers mastering network infrastructure, cloud, security, surveillance, and server solutions — based in Cairo, Maadi. Empower your business with DIY Technology.</p>
+        <div class="mt-4">
+          <a href="#contact" class="btn btn-primary-custom me-3">Get Started</a>
+         
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img src="https://drive.google.com/thumbnail?id=10JURrJv-wO6pOkZt_leSgqCxUxI8MDjc&sz=w1000" alt="IT Network" class="img-fluid animated" style="max-width: 350px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ABOUT US (customized) ======= -->
+<section id="about" class="py-5 bg-white">
+  <div class="container">
+    <div class="section-title">ABOUT US</div>
+    <div class="section-sub">Your trusted tech partner in Egypt — delivering end-to-end IT excellence</div>
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <p class="fs-5">DIY Technology, headquartered in <strong>Maadi, Cairo</strong>, combines deep technical expertise with agile solutions. Our engineers hold top certifications: Networking, MCSA, Cloud Computing, Fortinet & Sophos firewalls, Microsoft 365, Linux, Windows Servers, surveillance systems, and printer infrastructure.</p>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> <strong>Network & Security</strong> – routing/switching, next-gen firewalls, VPNs, and secure architecture.</li>
+          <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> <strong>Server & Cloud</strong> – Windows Server, MCSA, Azure/AWS, Hyper-V, Office 365 deployment.</li>
+          <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> <strong>Surveillance & Hardware</strong> – CCTV, NVR/DVR, printers, hardware troubleshooting, Linux administration.</li>
+          <li class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> <strong>24/7 Support</strong> – On-site & remote support for all IT infrastructure.</li>
+        </ul>
+        <p>Based in Maadi, we serve businesses across Cairo with modern, resilient solutions tailored to your growth.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="bg-light p-4 rounded-4">
+          <h4 class="mb-3"><i class="fas fa-certificate text-primary"></i> Our expertise at a glance</h4>
+          <div class="row row-cols-2 g-2">
+            <div class="col"><i class="fas fa-network-wired text-primary me-1"></i> Networking</div>
+            <div class="col"><i class="fas fa-cloud text-primary me-1"></i> Cloud Computing</div>
+            <div class="col"><i class="fas fa-shield-alt text-primary me-1"></i> Fortinet/Sophos</div>
+            <div class="col"><i class="fab fa-microsoft text-primary me-1"></i> MCSA/O365</div>
+            <div class="col"><i class="fab fa-linux text-primary me-1"></i> Linux Admin</div>
+            <div class="col"><i class="fas fa-video text-primary me-1"></i> CCTV/NVR/DVR</div>
+            <div class="col"><i class="fas fa-print text-primary me-1"></i> Printers & Peripherals</div>
+            <div class="col"><i class="fas fa-desktop text-primary me-1"></i> Windows HW/SW</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SERVICES (all IT domains based on your skills) ======= -->
+<section id="services" class="py-5" style="background-color: #f9fbfe;">
+  <div class="container">
+    <div class="section-title">SERVICES</div>
+    <div class="section-sub">Comprehensive IT solutions — from network core to cloud and surveillance</div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h4>Network & Security Infrastructure</h4>
+          <p>CCNA/CCNP routing & switching, VLANs, VPN tunnels, Fortinet & Sophos firewalls, IDS/IPS, secure remote access, and network audits.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-server"></i></div>
+          <h4>Server & Cloud Solutions</h4>
+          <p>Windows Server (2016/2019/2022), Active Directory, MCSA certified, Cloud migrations (Azure/AWS), virtualization (Hyper-V), hybrid environments.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fab fa-microsoft text-primary me-1"></i></div>
+          <h4>Microsoft 365 & Collaboration</h4>
+          <p>Office 365 deployment, Exchange Online, Teams, SharePoint, identity management, and licensing optimization for modern workforce.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-video"></i></div>
+          <h4>CCTV & Surveillance Systems</h4>
+          <p>HD IP cameras, NVR/DVR configuration, remote viewing, AI-based analytics, and storage solutions for security & monitoring.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fab fa-linux"></i></div>
+          <h4>Linux & Open Source</h4>
+          <p>Linux server administration (Ubuntu, CentOS), shell scripting, web servers, security hardening, and open-source integration.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h4>IT Support & Hardware</h4>
+          <p>Onsite/remote troubleshooting, Windows OS, printers, desktop/Laptop hardware, driver issues, and preventive maintenance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WORK PROCESS (customized) ======= -->
+<section id="workprocess" class="py-5 bg-white">
+  <div class="container">
+    <div class="section-title">WORK PROCESS</div>
+    <div class="section-sub">How we transform your IT environment — methodical, transparent, results-driven</div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="process-card text-center">
+          <div class="process-number">01</div>
+          <h5 class="mt-2">Assessment & Discovery</h5>
+          <p>We audit your current infrastructure, identify gaps, and define goals together with stakeholders.</p>
+          <small class="text-muted">Network audit · Security scan · Requirements</small>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="process-card text-center">
+          <div class="process-number">02</div>
+          <h5 class="mt-2">Design & Architecture</h5>
+          <p>Blueprints for network topology, server layout, firewall rules, and cloud readiness with cost optimization.</p>
+          <small class="text-muted">CCNA/CCNP design · Cloud mapping</small>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="process-card text-center">
+          <div class="process-number">03</div>
+          <h5 class="mt-2">Implementation & Testing</h5>
+          <p>Hands-on deployment of servers, switches, firewalls, CCTV, and software; rigorous testing before go-live.</p>
+          <small class="text-muted">Staging · Security validation</small>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="process-card text-center">
+          <div class="process-number">04</div>
+          <h5 class="mt-2">Launch & 24/7 Support</h5>
+          <p>Final rollout, knowledge transfer, SLA-based maintenance, and proactive system monitoring.</p>
+          <small class="text-muted">Helpdesk · On-call engineers</small>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4 text-center">
+      <div class="col-12">
+        <p class="text-muted"><i class="fas fa-chart-line text-primary"></i> Iterative approach: we stay agile for continuous improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CALL TO ACTION + WHATSAPP ICON ======= -->
+<section class="cta-section">
+  <div class="container text-center">
+    <h2 class="display-6 fw-bold">Ready to secure and scale your IT?</h2>
+    <p class="lead mt-3 mx-auto" style="max-width: 650px;">Get a free consultation from our certified engineers. Let's discuss firewalls, cloud, servers or CCTV — we’ve got you covered.</p>
+    <div class="mt-4">
+      <a href="https://wa.me/qr/AIMEQ2X5OA3XK1" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp fa-2x"></i> Chat on WhatsApp
+      </a>
+      <p class="small mt-3 text-white-50">Click to message us directly — quick support & quotes</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ======= CONTACT SECTION + FORM (email send via FormSubmit) ======= -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <div class="section-title">CONTACT</div>
+    <div class="section-sub">Need a quote or support? Reach out — we respond within 24h.</div>
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="contact-info">
+          <div class="d-flex mb-4">
+            <div><i class="fas fa-map-marker-alt fa-lg mt-1"></i><strong>Address</strong><br>Maadi, Cairo, Egypt</div>
+          </div>
+          <div class="d-flex mb-4">
+            <div><i class="fas fa-phone-alt fa-lg"></i><strong>Call Us</strong><br>+20 1110852994 / +20 1010211967</div>
+          </div>
+          <div class="d-flex mb-4">
+            <div> <i class="fas fa-envelope fa-lg"></i><strong>Email Us</strong><br>Diy.Technology@outlook.com</div>
+          </div>
+          <div class="d-flex mb-4">
+            <div><i class="fas fa-map-pin fa-lg"></i><strong>Open in Maps</strong><br><a href="https://maps.google.com/?q=Maadi+Cairo+Egypt" target="_blank">Google Maps <i class="fas fa-external-link-alt"></i></a></div>
+          </div>
+          <div class="mt-4">
+            <p><strong>Follow Us</strong><br>Connect on social media for updates and insights.</p>
+            <div class="social-icons">
+              <a href="https://www.facebook.com/share/18avF2SSMZ/"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://wa.me/qr/AIMEQ2X5OA3XK1"><i class="fab fa-whatsapp "></i></a>
+              <a href="https://www.linkedin.com/in/diy-technology?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="7f463701-66f9-476a-b3f6-523ea406c290">
+    <input type="hidden" name="subject" value="New message from DIY Technology website">
+    <input type="hidden" name="from_name" value="DIY Technology Contact">
+    
+    <div class="row g-3">
+        <div class="col-md-6">
+            <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="col-md-6">
+            <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="col-12">
+            <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+        </div>
+        <div class="col-12">
+            <textarea class="form-control" name="message" rows="5" placeholder="Tell us about your project or support needs..." required></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-submit btn-primary-custom" id="submitBtn">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+        </div>
+        <div id="formStatus" class="alert-message"></div>
+    </div>
+</form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER (customized as per content) ======= -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5>DIY TECHNOLOGY</h5>
+        <p><strong>Maadi, Cairo, Egypt</strong><br>Phone: +20 1110852994 / +20 1010211967<br>Email: Diy.Technology@outlook.com</p>
+      </div>
+      <div class="col-md-2">
+        <h5>Useful Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Our Services</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Network & Security Infrastructure</a></li>
+          <li><a href="#">Server & Cloud Solutions</a></li>
+          <li><a href="#">CCTV & Surveillance Systems</a></li>
+          <li><a href="#">IT Support & Hardware</a></li>
+          <li><a href="#">Linux & Open Source</a></li>
+          <li><a href="#">Microsoft 365 & Collaboration</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Follow Us</h5>
+        <p>Stay updated with our IT insights</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/share/18avF2SSMZ/"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/qr/AIMEQ2X5OA3XK1"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/diy-technology?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-4 opacity-25">
+    <div class="text-center pt-3">
+      <p class="mb-0">© Copyright DIY Technology. All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Video Modal (dummy) -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">DIY Technology Overview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0" title="YouTube video" allowfullscreen></iframe>
+        </div>
+        <p class="mt-2">Coming soon: our latest innovations in IT infrastructure</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+ // Contact Form using Web3Forms (direct POST)
+const contactForm = document.getElementById('contactForm');
+const formStatusDiv = document.getElementById('formStatus');
+
+contactForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+    const formData = new FormData(contactForm);
+    
+    try {
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+        if (result.success) {
+            formStatusDiv.innerHTML = '<div class="alert alert-success">✅ Message sent successfully! We\'ll get back to you soon.</div>';
+            contactForm.reset();
+        } else {
+            throw new Error('Form submission failed');
+        }
+    } catch (error) {
+        formStatusDiv.innerHTML = '<div class="alert alert-danger">⚠️ Failed to send. Please try again later or email us directly at info@diyechnology.com</div>';
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        setTimeout(() => { formStatusDiv.innerHTML = ''; }, 6000);
+    }
+});
+  
+  // Smooth scroll for navbar links
+
+ <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  // For Get Started button and other internal anchor
+  document.querySelector('.btn-primary-custom[href="#contact"]')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
